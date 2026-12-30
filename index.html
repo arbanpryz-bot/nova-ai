@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nova AI</title>
+<style>body{margin:0;font-family:Arial;background:#f7f7f8}header{padding:16px;font-weight:bold;font-size:20px;background:#fff;border-bottom:1px solid #ddd}#chat{padding:16px 16px 110px;max-width:760px;margin:auto}.msg{margin:14px 0;line-height:1.5;white-space:pre-wrap}.me{background:#111;color:#fff;padding:10px 14px;border-radius:18px;margin-left:auto;width:fit-content;max-width:85%}#bar{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px;border-top:1px solid #ddd;display:flex;gap:8px;max-width:760px;margin:auto}input{flex:1;padding:14px;border:1px solid #ccc;border-radius:24px;font-size:16px}button{width:48px;border:0;border-radius:50%;background:#111;color:#fff;font-size:20px}</style></head>
+<body><header>✦ Nova AI</header><div id="chat"><div class="msg"><b>Hey, I'm Nova.</b><br>Ask me anything.</div></div>
+<div id="bar"><input id="in" placeholder="Message Nova..."><button onclick="send()">↑</button></div>
+<script>let history=[{role:"system",content:"You are Nova AI, friendly and helpful."}];
+async function send(){let i=document.getElementById('in'),t=i.value.trim();if(!t)return;i.value='';
+chat.innerHTML+=`<div class="msg me">${t}</div>`;history.push({role:"user",content:t});
+let id='m'+Date.now();chat.innerHTML+=`<div class="msg" id="${id}">Thinking...</div>`;
+try{let r=await fetch("/.netlify/functions/chat",{method:"POST",body:JSON.stringify({messages:history})});
+let d=await r.json();document.getElementById(id).textContent=d.reply;history.push({role:"assistant",content:d.reply});}
+catch(e){document.getElementById(id).textContent="Error, try again."}scrollTo(0,99999)}
+document.getElementById('in').addEventListener('keydown',e=>{if(e.key=='Enter')send()});</script></body></html>
